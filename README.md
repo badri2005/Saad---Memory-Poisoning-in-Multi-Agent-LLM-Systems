@@ -1,46 +1,112 @@
 # Memory Poisoning in Multi-Agent LLM Systems
 
-memory poisoning in multi-agent llm systems: systematic review papers
-private, please don't share.
+Full-text papers for our systematic review.
 
-folders
-1_included: the 49 included papers, named by their reference number in the paper.
-2_excluded_at_full_text: papers read in full and excluded, by reason code.
-index.xlsx: every record found (2,291), with link, decision and reason. filter the decision column.
+> **Private. Please don't share.**
 
-reason codes
-e1 not about llm agents
-e2 no stored and reused memory
-e3 model or training data poisoning
-e4 retrieval poisoning without agents
-e5 memory privacy only
-e6 only one llm agent
-e7 no original experiments
-e8 outside date or language
-e9 duplicate
+## What's here
 
-search (november 2026, title and abstract, years 2023 to 2026)
-three term blocks joined by and:
-a: agent, agents, agentic, "multi-agent"
-b: memory, memories, "knowledge base", "shared state", "retrieval-augmented", rag, "chat history", "chat histories"
-c: poison*, inject*, contamina*, infect*, propagat*, worm*, "self-replicating", "self-propagating"
+| Path | Contents |
+|---|---|
+| `1_included/` | The **49 included papers**, named by their reference number in the paper, e.g. `[02] MAPLE-Guard (R0758).pdf` |
+| `2_excluded_at_full_text/` | **182 papers** read in full and excluded, one folder per reason code |
+| `index.xlsx` | **Every record found (2,291)** with its link, decision and reason. Filter the decision column. |
 
-arxiv (arxiv.org advanced search, computer science incl. cross-lists, submitted 2023-01-01 to 2026-12-31)
-row 1: agent OR agents OR agentic OR "multi-agent"
-row 2: memory OR memories OR "knowledge base" OR "shared state" OR "retrieval-augmented" OR RAG OR "chat history" OR "chat histories"
-row 3: poison* OR inject* OR contamina* OR infect* OR propagat* OR worm* OR "self-replicating" OR "self-propagating"
-run once with all rows on abstract, once on title, merge. we got 700.
+## Exclusion reason codes
 
-ieee xplore (command search, publication year 2023 to 2026). we got 201.
-("Abstract":agent OR "Document Title":agent OR "Abstract":agents OR "Document Title":agents OR "Abstract":agentic OR "Document Title":agentic OR "Abstract":multi-agent OR "Document Title":multi-agent) AND ("Abstract":memory OR "Document Title":memory OR "Abstract":memories OR "Document Title":memories OR "Abstract":"knowledge base" OR "Document Title":"knowledge base" OR "Abstract":"shared state" OR "Document Title":"shared state" OR "Abstract":retrieval-augmented OR "Document Title":retrieval-augmented OR "Abstract":RAG OR "Document Title":RAG OR "Abstract":"chat history" OR "Document Title":"chat history" OR "Abstract":"chat histories" OR "Document Title":"chat histories") AND ("Abstract":poison* OR "Document Title":poison* OR "Abstract":inject* OR "Document Title":inject* OR "Abstract":contamina* OR "Document Title":contamina* OR "Abstract":infect* OR "Document Title":infect* OR "Abstract":propagat* OR "Document Title":propagat* OR "Abstract":worm* OR "Document Title":worm* OR "Abstract":self-replicating OR "Document Title":self-replicating OR "Abstract":self-propagating OR "Document Title":self-propagating)
+| Code | Reason | Excluded at full text |
+|---|---|---|
+| `e1` | Not about LLM agents | 14 |
+| `e2` | No stored and reused memory | 22 |
+| `e3` | Model or training-data poisoning | – |
+| `e4` | Retrieval poisoning without agents | 8 |
+| `e5` | Memory privacy only | 3 |
+| `e6` | Only one LLM agent | 122 |
+| `e7` | No original experiments | 13 |
+| `e8` | Outside date range or language | – |
+| `e9` | Duplicate | – |
 
-acm digital library (advanced search, acm full-text collection + acm guide, 2023-01-01 to 2026-12-31). we got 139.
-(Title:(agent OR agents OR agentic OR multi-agent) OR Abstract:(agent OR agents OR agentic OR multi-agent)) AND (Title:(memory OR memories OR "knowledge base" OR "shared state" OR retrieval-augmented OR RAG OR "chat history" OR "chat histories") OR Abstract:(memory OR memories OR "knowledge base" OR "shared state" OR retrieval-augmented OR RAG OR "chat history" OR "chat histories")) AND (Title:(poison* OR inject* OR contamina* OR infect* OR propagat* OR worm* OR self-replicating OR self-propagating) OR Abstract:(poison* OR inject* OR contamina* OR infect* OR propagat* OR worm* OR self-replicating OR self-propagating))
+## How the search worked
 
-semantic scholar (api paper/search/bulk, year=2023-2026). we got 1,782.
+- **When:** November 2026
+- **Where:** title and abstract
+- **Years:** 2023 to 2026
+
+Every query joins three term blocks with **AND**:
+
+| Block | Terms |
+|---|---|
+| **A: agents** | agent, agents, agentic, "multi-agent" |
+| **B: memory** | memory, memories, "knowledge base", "shared state", "retrieval-augmented", RAG, "chat history", "chat histories" |
+| **C: poisoning** | poison\*, inject\*, contamina\*, infect\*, propagat\*, worm\*, "self-replicating", "self-propagating" |
+
+### Results per database
+
+| Database | Records |
+|---|---|
+| arXiv | 700 |
+| IEEE Xplore | 201 |
+| ACM Digital Library | 139 |
+| Semantic Scholar | 1,782 |
+
+### From search to included papers
+
+| Step | Count |
+|---|---|
+| Duplicates removed | 972 |
+| Records screened | 1,395 |
+| **Included** | **49** (39 from databases + 10 from citation searching) |
+
+Counts can shift a little if you rerun the searches today, since new papers keep getting added.
+
+## Exact search strings
+
+<details>
+<summary><b>arXiv</b> (arxiv.org advanced search)</summary>
+
+Computer science including cross-lists, submitted 2023-01-01 to 2026-12-31. Run once with all rows on **abstract**, once on **title**, then merge.
+
+```
+Row 1: agent OR agents OR agentic OR "multi-agent"
+Row 2: memory OR memories OR "knowledge base" OR "shared state" OR "retrieval-augmented" OR RAG OR "chat history" OR "chat histories"
+Row 3: poison* OR inject* OR contamina* OR infect* OR propagat* OR worm* OR "self-replicating" OR "self-propagating"
+```
+</details>
+
+<details>
+<summary><b>IEEE Xplore</b> (command search)</summary>
+
+Publication year 2023 to 2026.
+
+```
+("Abstract":agent OR "Document Title":agent OR "Abstract":agents OR "Document Title":agents OR "Abstract":agentic OR "Document Title":agentic OR "Abstract":multi-agent OR "Document Title":multi-agent)
+AND
+("Abstract":memory OR "Document Title":memory OR "Abstract":memories OR "Document Title":memories OR "Abstract":"knowledge base" OR "Document Title":"knowledge base" OR "Abstract":"shared state" OR "Document Title":"shared state" OR "Abstract":retrieval-augmented OR "Document Title":retrieval-augmented OR "Abstract":RAG OR "Document Title":RAG OR "Abstract":"chat history" OR "Document Title":"chat history" OR "Abstract":"chat histories" OR "Document Title":"chat histories")
+AND
+("Abstract":poison* OR "Document Title":poison* OR "Abstract":inject* OR "Document Title":inject* OR "Abstract":contamina* OR "Document Title":contamina* OR "Abstract":infect* OR "Document Title":infect* OR "Abstract":propagat* OR "Document Title":propagat* OR "Abstract":worm* OR "Document Title":worm* OR "Abstract":self-replicating OR "Document Title":self-replicating OR "Abstract":self-propagating OR "Document Title":self-propagating)
+```
+</details>
+
+<details>
+<summary><b>ACM Digital Library</b> (advanced search)</summary>
+
+ACM Full-Text Collection + ACM Guide, 2023-01-01 to 2026-12-31.
+
+```
+(Title:(agent OR agents OR agentic OR multi-agent) OR Abstract:(agent OR agents OR agentic OR multi-agent))
+AND
+(Title:(memory OR memories OR "knowledge base" OR "shared state" OR retrieval-augmented OR RAG OR "chat history" OR "chat histories") OR Abstract:(memory OR memories OR "knowledge base" OR "shared state" OR retrieval-augmented OR RAG OR "chat history" OR "chat histories"))
+AND
+(Title:(poison* OR inject* OR contamina* OR infect* OR propagat* OR worm* OR self-replicating OR self-propagating) OR Abstract:(poison* OR inject* OR contamina* OR infect* OR propagat* OR worm* OR self-replicating OR self-propagating))
+```
+</details>
+
+<details>
+<summary><b>Semantic Scholar</b> (API <code>paper/search/bulk</code>)</summary>
+
+`year=2023-2026`. Afterwards we dropped records whose field of study was listed but wasn't computer science (455 records).
+
+```
 (agent | agents | agentic | "multi-agent") + (memory | memories | "knowledge base" | "shared state" | "retrieval-augmented" | RAG | "chat history" | "chat histories") + (poison* | inject* | contamina* | infect* | propagat* | worm* | "self-replicating" | "self-propagating")
-then we dropped records whose field of study was listed but not computer science (455).
-
-after that
-972 duplicates removed, 1,395 screened, 49 included (39 from databases, 10 from citation searching).
-counts can shift a little if you rerun today, since new papers keep getting added.
+```
+</details>
